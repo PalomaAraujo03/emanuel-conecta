@@ -1,272 +1,198 @@
-# 🏗️ Arquitetura do Sistema
+# 05 - Arquitetura do Sistema
 
-## Emanuel Conecta
+## 1. Visão Geral
 
-### 1. Visão geral
+O **Emanuel Conecta** é um sistema desenvolvido para centralizar informações e facilitar a comunicação entre a Igreja Batista Emanuel e seus membros.
 
-O Emanuel Conecta será um aplicativo mobile desenvolvido para a Igreja Batista Emanuel.
-
-O sistema terá como objetivo facilitar a comunicação entre a igreja e sua comunidade, disponibilizando informações como avisos, eventos, aniversariantes, pedidos de oração e acesso ao grupo de jovens.
-
-A aplicação será desenvolvida pensando principalmente em facilidade de uso, acessibilidade e segurança.
+A solução será composta por um **backend responsável pelas regras de negócio e acesso ao banco de dados**, permitindo futuramente a integração com uma aplicação web ou mobile.
 
 ---
 
-## 2. Arquitetura do sistema
+## 2. Arquitetura da Solução
 
-O sistema será dividido em três camadas principais:
+A arquitetura inicial do sistema será organizada em camadas:
 
 ```text
-┌───────────────────────────────┐
-│       📱 APLICATIVO           │
-│                               │
-│       Flutter + Dart          │
-└───────────────┬───────────────┘
-                │
-                │ HTTPS / REST API
-                ▼
-┌───────────────────────────────┐
-│       ☕ BACKEND               │
-│                               │
-│       Java + Spring Boot      │
-│                               │
-│  • Autenticação               │
-│  • Regras de negócio          │
-│  • Usuários                   │
-│  • Eventos                    │
-│  • Avisos                     │
-│  • Pedidos de oração          │
-└───────────────┬───────────────┘
-                │
-                │ SQL
-                ▼
-┌───────────────────────────────┐
-│       🗄️ BANCO DE DADOS       │
-│                               │
-│          PostgreSQL           │
-└───────────────────────────────┘
+Usuário
+   ↓
+Aplicação Web / Mobile
+   ↓
+API REST
+   ↓
+Backend Java + Spring Boot
+   ↓
+PostgreSQL
+```
 
+### Camadas
 
+**Aplicação Web/Mobile**
 
+Interface utilizada pelos usuários para acessar as funcionalidades do sistema.
 
+**API REST**
 
+Responsável pela comunicação entre a aplicação e o backend.
 
-3. Aplicativo Mobile
+**Backend**
 
-O aplicativo será desenvolvido utilizando:
+Desenvolvido em Java com Spring Boot, será responsável pelas regras de negócio, autenticação, autorização e processamento das informações.
 
-Flutter
-Dart
+**Banco de Dados**
 
-O aplicativo será responsável pela interface utilizada pelos membros, visitantes, pastores, diáconos e administradores.
+O PostgreSQL será responsável pelo armazenamento persistente dos dados do sistema.
 
-Principais funcionalidades
-Cadastro de usuário
-Login
-Recuperação de senha
-Atualização de perfil
-Visualização de avisos
-Visualização de eventos
-Visualização de aniversariantes
-Envio de pedidos de oração
-Acesso ao grupo de jovens
-Funcionalidades administrativas
-4. Backend
+---
+
+## 3. Tecnologias
+
+As principais tecnologias planejadas para o projeto são:
+
+* Java
+* Spring Boot
+* PostgreSQL 18
+* pgAdmin 4
+* API REST
+* Git
+* GitHub
+
+---
+
+## 4. Banco de Dados
+
+O banco de dados utilizado no projeto é:
+
+`emanuel_conecta`
+
+O banco foi desenvolvido utilizando PostgreSQL 18.
+
+### Entidades
+
+O banco possui as seguintes entidades:
+
+* Usuário
+* Aviso
+* Pedido de Oração
+* Evento
+* Grupo de Jovens
+
+---
+
+## 5. Modelo de Dados
+
+O modelo de dados representa as entidades e os relacionamentos utilizados pelo sistema.
+
+![DER do Emanuel Conecta](DER.png)
+
+### Relacionamentos
+
+* Um usuário pode cadastrar vários avisos.
+* Um usuário pode cadastrar vários eventos.
+* Um usuário pode realizar vários pedidos de oração.
+* O grupo de jovens disponibiliza um link de acesso ao grupo do WhatsApp.
+
+---
+
+## 6. Estrutura das Tabelas
+
+### Usuário
+
+Tabela responsável pelo cadastro dos usuários do sistema.
+
+Principais informações:
+
+* Identificação
+* Nome
+* E-mail
+* Senha
+* Telefone
+* Data de nascimento
+* Perfil
+* Status do cadastro
+* Situação da conta
+* Data de cadastro
+
+### Aviso
+
+Armazena os avisos e comunicados disponibilizados aos usuários.
+
+Possui relacionamento com a tabela `usuario`.
+
+### Pedido de Oração
+
+Armazena os pedidos de oração realizados pelos usuários.
+
+Possui relacionamento com a tabela `usuario`.
+
+### Evento
+
+Armazena os eventos da igreja, incluindo informações como data, horário, local e descrição.
+
+Possui relacionamento com a tabela `usuario`.
+
+### Grupo de Jovens
+
+Armazena as informações do grupo de jovens e o link para acesso ao grupo do WhatsApp.
+
+---
+
+## 7. Integridade dos Dados
+
+O banco utiliza **chaves primárias (PK)** para identificar unicamente cada registro.
+
+Também são utilizadas **chaves estrangeiras (FK)** para garantir a integridade dos relacionamentos entre as tabelas.
+
+Por exemplo:
+
+```text
+usuario.id_usuario
+        ↓
+aviso.id_usuario
+```
+
+Dessa forma, um aviso não pode ser associado a um usuário que não exista no banco.
+
+---
+
+## 8. Segurança
+
+As senhas dos usuários não deverão ser armazenadas em texto puro.
+
+Durante a implementação do backend, será utilizado um mecanismo de hash seguro, como **BCrypt**, para proteger as credenciais dos usuários.
+
+Também serão implementados mecanismos de autenticação e autorização para controlar o acesso às funcionalidades do sistema.
+
+---
+
+## 9. Estrutura do Projeto
+
+A documentação e os arquivos relacionados à arquitetura estão organizados da seguinte forma:
+
+```text
+emanuel-conecta/
+│
+├── docs/
+│   ├── 01-visao-geral.md
+│   ├── 02-requisitos.md
+│   ├── 03-casos-de-uso.md
+│   ├── 04-diagrama-casos-de-uso.md
+│   ├── 05-arquitetura.md
+│   ├── DER.png
+│   └── uml-casos-de-uso.png
+│
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+---
+
+## 10. Próxima Etapa
+
+Com a arquitetura e a estrutura do banco de dados definidas, a próxima etapa será iniciar a implementação do backend.
 
 O backend será desenvolvido utilizando:
 
-Java
-Spring Boot
-Spring Security
-JWT
-Maven
+**Java + Spring Boot + PostgreSQL**
 
-O backend será responsável pelo processamento das informações e pelas regras de negócio do sistema.
-
-Principais responsabilidades
-Cadastro de usuários
-Autenticação
-Recuperação de senha
-Controle de permissões
-Gerenciamento de usuários
-Gerenciamento de eventos
-Gerenciamento de avisos
-Gerenciamento de pedidos de oração
-Consulta de aniversariantes
-Comunicação com o banco de dados
-Validação das informações
-Segurança da aplicação
-5. Banco de dados
-
-O banco de dados utilizado será o PostgreSQL.
-
-Inicialmente serão previstas entidades para:
-
-Usuários
-Eventos
-Avisos
-Pedidos de oração
-Perfis e permissões
-
-O modelo do banco de dados será detalhado em documentação específica posteriormente.
-
-6. Autenticação e autorização
-
-O sistema utilizará autenticação para controlar o acesso dos usuários.
-
-A autenticação será realizada utilizando:
-
-Login
-Senha
-JWT (JSON Web Token)
-
-As senhas não serão armazenadas diretamente no banco de dados.
-
-Perfis de usuário
-
-O sistema terá diferentes níveis de acesso:
-
-Perfil	Acesso
-Visitante	Funcionalidades básicas
-Membro	Funcionalidades de membro
-Diácono	Funcionalidades de diácono
-Pastor	Funcionalidades pastorais
-Administrador	Gerenciamento do sistema
-
-O controle de acesso será baseado no perfil do usuário.
-
-
-7. Comunicação entre aplicativo e backend
-
-O aplicativo Flutter se comunicará com o backend através de uma API REST.
-
-Exemplo:
-
-
-Aplicativo Flutter
-       │
-       │ Requisição HTTP
-       ▼
-Spring Boot API
-       │
-       │ Consulta
-       ▼
-PostgreSQL
-       │
-       │ Resultado
-       ▼
-Spring Boot API
-       │
-       │ Resposta JSON
-       ▼
-Aplicativo Flutter
-
-
-
-
-8. Segurança
-
-O sistema deverá possuir mecanismos de segurança para proteger os dados dos usuários.
-
-Entre as medidas previstas estão:
-
-Senhas armazenadas de forma segura
-Autenticação por JWT
-Controle de acesso por perfil
-HTTPS
-Validação dos dados recebidos
-Proteção dos endpoints da API
-Tratamento de erros
-Controle de acesso às funcionalidades administrativas
-9. Acessibilidade e usabilidade
-
-Como o aplicativo será utilizado por pessoas de diferentes idades, incluindo idosos, a interface deverá priorizar simplicidade e facilidade de utilização.
-
-Serão consideradas as seguintes características:
-
-Botões grandes
-Textos legíveis
-Contraste adequado
-Navegação simples
-Poucas etapas para realizar uma ação
-Ícones acompanhados de textos
-Linguagem simples
-Feedback visual para ações realizadas
-Layout organizado
-10. Integração com WhatsApp
-
-O aplicativo terá uma funcionalidade para direcionar os jovens para o grupo de WhatsApp da igreja.
-
-O aplicativo não será responsável por gerenciar as mensagens do grupo.
-
-Ao selecionar a opção correspondente, o usuário será direcionado para o grupo através do WhatsApp.
-
-11. Escalabilidade
-
-A arquitetura será desenvolvida de forma que novas funcionalidades possam ser adicionadas futuramente sem a necessidade de reconstruir todo o sistema.
-
-Possíveis funcionalidades futuras:
-
-Agenda da igreja
-Check-in e check-out
-Notificações
-Devocionais
-Estudos bíblicos
-Escalas de voluntários
-Transmissões ao vivo
-Comunicação entre departamentos
-Painel administrativo web
-
-
-12. Tecnologias
-Camada	Tecnologia
-Aplicativo Mobile	Flutter
-Linguagem Mobile	Dart
-Backend	Java
-Framework Backend	Spring Boot
-API	REST
-Autenticação	Spring Security + JWT
-Banco de Dados	PostgreSQL
-Gerenciamento de dependências	Maven
-Versionamento	Git + GitHub
-Modelagem	UML / Draw.io
-
-
-13. Estrutura simplificada
-
-Emanuel Conecta
-│
-├── Aplicativo Mobile
-│   └── Flutter
-│
-├── Backend
-│   ├── Java
-│   ├── Spring Boot
-│   ├── Spring Security
-│   └── REST API
-│
-├── Banco de Dados
-│   └── PostgreSQL
-│
-└── Documentação
-    ├── Visão Geral
-    ├── Requisitos
-    ├── Casos de Uso
-    ├── Diagrama UML
-    └── Arquitetura
-
-
-    14. Objetivo da arquitetura
-
-A arquitetura foi definida buscando equilíbrio entre:
-
-Segurança
-Facilidade de manutenção
-Escalabilidade
-Organização
-Desempenho
-Acessibilidade
-Facilidade de evolução do sistema
-
-A arquitetura poderá ser evoluída conforme novas necessidades da Igreja Batista Emanuel forem identificadas.
-
+A implementação deverá contemplar as regras de negócio, persistência de dados, API REST, autenticação e autorização.
