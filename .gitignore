@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Configurações locais e informações privadas
+/emanuel-conecta-api/src/main/resources/application.yaml
+.env
