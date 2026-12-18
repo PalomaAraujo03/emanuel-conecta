@@ -69,7 +69,13 @@ public class UsuarioService {
 
         usuario.setNome(dadosAtualizados.getNome());
         usuario.setEmail(dadosAtualizados.getEmail());
-        usuario.setSenha(dadosAtualizados.getSenha());
+       if (dadosAtualizados.getSenha() != null
+        && !dadosAtualizados.getSenha().isBlank()) {
+
+    String senhaHash = passwordEncoder.encode(dadosAtualizados.getSenha());
+
+    usuario.setSenha(senhaHash);
+}
         usuario.setTelefone(dadosAtualizados.getTelefone());
         usuario.setDataNascimento(dadosAtualizados.getDataNascimento());
         usuario.setPerfil(dadosAtualizados.getPerfil());

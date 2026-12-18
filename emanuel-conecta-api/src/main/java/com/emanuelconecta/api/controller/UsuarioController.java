@@ -22,8 +22,10 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-  @PostMapping
-public Usuario criar(@RequestBody UsuarioCadastroDTO dados) {
+ 
+@PostMapping
+public UsuarioRespostaDTO criar(@RequestBody UsuarioCadastroDTO dados) {
+
     Usuario usuario = new Usuario();
 
     usuario.setNome(dados.getNome());
@@ -33,8 +35,23 @@ public Usuario criar(@RequestBody UsuarioCadastroDTO dados) {
     usuario.setDataNascimento(dados.getDataNascimento());
     usuario.setPerfil(dados.getPerfil());
 
-    return usuarioService.salvar(usuario);
+    Usuario usuarioSalvo = usuarioService.salvar(usuario);
+
+    UsuarioRespostaDTO resposta = new UsuarioRespostaDTO();
+
+    resposta.setIdUsuario(usuarioSalvo.getIdUsuario());
+    resposta.setNome(usuarioSalvo.getNome());
+    resposta.setEmail(usuarioSalvo.getEmail());
+    resposta.setTelefone(usuarioSalvo.getTelefone());
+    resposta.setDataNascimento(usuarioSalvo.getDataNascimento());
+    resposta.setPerfil(usuarioSalvo.getPerfil());
+    resposta.setStatusCadastro(usuarioSalvo.getStatusCadastro());
+    resposta.setAtivo(usuarioSalvo.getAtivo());
+    resposta.setDataCadastro(usuarioSalvo.getDataCadastro());
+
+    return resposta;
 }
+
 
 @PutMapping("/{id}/aprovar")
 public UsuarioRespostaDTO aprovar(@PathVariable Long id) {
